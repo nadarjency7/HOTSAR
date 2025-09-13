@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="hotstarClone">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JioHotstar Clone</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- Font Awesome -->
+    
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+    <img src="Images/Logo.png" alt="Logo" class="logo"> <!-- Replace with your logo path -->
+</div>
+
+<!-- Header -->
+<header>
+    <h1>CineMedia</h1>
+</header>
+
+<!-- Vertical Navigation Menu -->
+<div class="nav">
+    <img src="Images/Logo.png" alt="CineMedia Logo" class="profile-logo">
+    <a href="#!/home"><i class="fas fa-home"></i> Home</a>
+    <a href="#!/movies"><i class="fas fa-film"></i> Movies</a>
+    <a href="#!/series"><i class="fas fa-tv"></i> Series</a>
+    <a href="#!/sports"><i class="fas fa-futbol"></i> Sports</a>
+    <a href="#!/search"><i class="fas fa-search"></i> Search</a>
+    <a href="#!/profile"><i class="fas fa-user"></i> Profile</a>
+
+</div>
+
+<!-- Main Content Area -->
+<div class="content" ng-view>
+    <!-- AngularJS will inject the appropriate view here -->
+</div>
+
+<!-- Include AngularJS and ngRoute -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+<script src="app.js"></script> <!-- Link to your AngularJS app -->
+<script>
+    // Wait for the window to load
+    window.onload = function() {
+        // Fade out the loading screen after 3 seconds
+        setTimeout(function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            loadingScreen.style.opacity = '0'; // Start fade out
+            setTimeout(function() {
+                loadingScreen.style.display = 'none'; // Remove from view
+            }, 1000); // Match the duration of the CSS transition
+        }, 3000); // Duration before fade out
+    };
+</script>
+</body>
+</html>

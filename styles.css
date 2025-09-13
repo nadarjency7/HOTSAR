@@ -1,0 +1,269 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212; /* Dark background */
+    color: #ffffff; /* Light text */
+}
+
+header {
+    background-color: #1e1e1e; /* Darker header */
+    color: white;
+    padding: 20px;
+}
+
+nav h1 {
+    display: inline;
+}
+
+nav ul {
+    list-style-type: none;
+    display: inline;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    background-color: #2c2c2c; /* Hero background */
+    padding: 50px;
+    text-align: center;
+}
+
+.content {
+    padding: 20px;
+}
+/* Add this to your existing CSS */
+
+input[type="text"] {
+    width: 100%;
+    max-width: 400px; /* Limit width */
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #333; /* Dark border */
+    background-color: #2c2c2c; /* Dark background */
+    color: #ffffff; /* Light text */
+    transition: border 0.3s, box-shadow 0.3s;
+    outline: none; /* Remove default outline */
+}
+
+input[type="text"]::placeholder {
+    color: #aaa; /* Placeholder color */
+}
+
+input[type="text"]:focus {
+    border: 1px solid #ff3d00; /* Highlight border on focus */
+    box-shadow: 0 0 5px rgba(255, 61, 0, 0.5); /* Glow effect */
+}
+
+/* Style for the search results */
+.search-results {
+    margin-top: 20px;
+}
+
+.search-results .card {
+    transition: transform 0.2s;
+}
+
+.search-results .card:hover {
+    transform: scale(1.05); /* Slightly enlarge on hover */
+}
+
+.card {
+    border: 1px solid #333; /* Darker border */
+    border-radius: 5px;
+    margin: 10px;
+    padding: 10px;
+    display: inline-block;
+    width: 200px;
+    vertical-align: top;
+    background-color: #1e1e1e; /* Card background */
+}
+
+.card img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.movie-column, .scrollable-section, .sports-row {
+    display: flex;
+    flex-wrap: nowrap; /* Prevent wrapping */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    padding: 10px 0;
+}
+
+.scrollable-section .card, .sports-row .card {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+
+footer {
+    background-color: #1e1e1e; /* Darker footer */
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+body {
+    display: flex; /* Use flexbox for layout */
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Styles for the navigation bar */
+.nav {
+    width: 100px; /* Fixed width for the sidebar */
+    background-color: #393838; /* Hotstar red */
+    color: white;
+    padding: 20px;
+    height: 100vh; /* Full height */
+    position: fixed; /* Fix the nav on the left */
+    display: flex;
+    text-align: center;
+    flex-direction: column; /* Stack elements vertically */
+    align-items: center; /* Center align items */
+}
+
+.nav img {
+    width: 100px; /* Logo width */
+    margin-bottom: 20px; /* Space below the logo */
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    display: flex; /* Flexbox for icon and text */
+    align-items: center; /* Center align vertically */
+    padding: 10px 0; /* Padding for links */
+    width: 100%; /* Full width for links */
+    justify-content: flex-start; /* Align text to the left */
+}
+
+.nav a:hover {
+    background-color: #867ef8; /* Darker red on hover */
+}
+
+.nav i {
+    margin-right: 10px; /* Space between icon and text */
+}
+
+.content {
+    margin-left: 220px; /* Space for the sidebar */
+    padding: 20px; /* Padding for the content area */
+    flex-grow: 1; /* Take remaining space */
+}
+
+/* Header styles */
+header {
+    background-color: #333; /* Dark background for header */
+    color: white;
+    text-align: center;
+    padding: 10px 0; /* Padding for header */
+    position: fixed; /* Fix header at the top */
+    width: 100%; /* Full width */
+    left: 0; /* Align to the left */
+    top: 0; /* Align to the top */
+    z-index: 10; /* Ensure it is above other content */
+}
+
+/* Center the header title */
+header h1 {
+    margin: 0; /* Remove default margin */
+}
+
+/* Main content area */
+.content {
+    margin-top: 60px; /* Add top margin to avoid overlap with fixed header */
+}
+
+.profile-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center align items */
+    margin-top: 20px; /* Space above the profile */
+    font-family: 'Arial', sans-serif; /* Use a good font */
+}
+
+.profile-card {
+    background-color: #222; /* Dark background for the profile card */
+    color: white; /* White text */
+    border-radius: 8px; /* Rounded corners */
+    padding: 20px; /* Padding inside the card */
+    text-align: center; /* Center align text */
+    width: 300px; /* Fixed width for the profile card */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); /* Shadow effect */
+}
+
+.profile-pic {
+    width: 100px; /* Width of the profile picture */
+    height: 100px; /* Height of the profile picture */
+    border-radius: 50%; /* Circular profile picture */
+    margin-bottom: 15px; /* Space below the picture */
+}
+/* Loading Screen Styles */
+html, body {
+    height: 100%; /* Full height */
+    margin: 0; /* Remove default margin */
+    overflow: hidden; /* Hide scrollbars during loading */
+}
+
+#loading-screen {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    height: 100vh; /* Full viewport height */
+    background-color: #000000; /* Dark background */
+    position: fixed; /* Fix loading screen */
+    width: 100%; /* Full width */
+    z-index: 9999; /* On top of other content */
+    opacity: 1; /* Fully visible */
+    transition: opacity 1s ease; /* Fade out transition */
+}
+
+.logo {
+    width: 500px; /* Logo width */
+    animation: fadeIn 2s ease; /* Fade in animation */
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0; /* Start invisible */
+        transform: scale(0.8); /* Slightly smaller */
+    }
+    50% {
+        opacity: 1; /* Fully visible */
+        transform: scale(1.1); /* Slightly larger */
+    }
+    100% {
+        transform: scale(1); /* Normal size */
+    }
+}
+.profile-logo {
+    width: 100px; /* Width of the profile picture */
+    height: 100px; /* Height of the profile picture */
+    border-radius: 50%; /* Circular profile picture */
+    margin-bottom: 15px; /* Space below the picture */
+}
+.scrollable-section {
+    overflow-y: auto; /* Enable vertical scrolling */
+    max-height: 400px; /* Set a maximum height for the section */
+}
+.movie-column, .scrollable-section {
+    height: 100%; /* Adjust as necessary */
+}
+html, body {
+    height: 100%;
+    overflow: auto; /* Ensure scrolling is enabled */
+}

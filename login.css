@@ -1,0 +1,281 @@
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212; /* Dark background */
+    color: #ffffff; /* Light text */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background-color: #1e1e1e;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Navigation Menu */
+.nav {
+    width: 100px;
+    background-color: #393838;
+    color: white;
+    padding: 20px;
+    height: 100vh;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    top: 0;
+}
+
+.nav img {
+    width: 80px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.nav img:hover {
+    transform: scale(1.1);
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.nav a:hover {
+    background-color: #867ef8;
+    transform: scale(1.1);
+}
+
+.nav i {
+    margin-right: 10px;
+}
+
+/* Main Content */
+.content {
+    margin-left: 120px;
+    margin-top: 70px;
+    padding: 20px;
+    flex-grow: 1;
+}
+
+/* Hero Section */
+.hero {
+    background-color: #2c2c2c;
+    padding: 60px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* Input Fields */
+input[type="text"], input[type="email"], input[type="password"] {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background-color: #2c2c2c;
+    color: #ffffff;
+    transition: border 0.3s, box-shadow 0.3s;
+    outline: none;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+    color: #aaa;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border: 1px solid #ff3d00;
+    box-shadow: 0 0 5px rgba(255, 61, 0, 0.5);
+}
+
+/* Search Results */
+.search-results {
+    margin-top: 20px;
+}
+
+.search-results .card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.search-results .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(255, 61, 0, 0.5);
+}
+
+/* Cards */
+.card {
+    border: 1px solid #333;
+    border-radius: 8px;
+    margin: 10px;
+    padding: 15px;
+    display: inline-block;
+    width: 220px;
+    background-color: #1e1e1e;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* Scrollable Sections */
+.scrollable-section, .movie-column, .sports-row {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.scrollable-section .card, .sports-row .card {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+/* Profile Card */
+.profile-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.profile-card {
+    background-color: #222;
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+/* Loading Screen */
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+#loading-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #000000;
+    position: fixed;
+    width: 100%;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+.logo {
+    width: 200px;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Footer */
+footer {
+    background-color: #1e1e1e;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    width: 100%;
+    position: relative;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav {
+        width: 80px;
+        padding: 15px;
+    }
+
+    .nav a {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .content {
+        margin-left: 100px;
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 40px;
+    }
+
+    .profile-card {
+        width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav {
+        width: 60px;
+        padding: 10px;
+    }
+
+    .nav a {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .content {
+        margin-left: 80px;
+        padding: 10px;
+    }
+
+    .profile-card {
+        width: 250px;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+        max-width: 100%;
+    }
+}

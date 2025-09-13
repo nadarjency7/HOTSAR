@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en" ng-app="UserApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemedia - User Details Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #121212; color: white; }
+        h1 { font-size: 28px; margin-bottom: 10px; color: #ffcc00; }
+        form { width: 300px; margin: auto; padding: 20px; border: 1px solid #444; border-radius: 10px; background: #1e1e1e; }
+        input, select { width: 100%; margin-bottom: 10px; padding: 10px; border-radius: 5px; border: 1px solid #333; background: #2c2c2c; color: white; }
+        button { background-color: #28a745; color: white; padding: 10px; border: none; cursor: pointer; border-radius: 5px; }
+        button:hover { background-color: #218838; }
+    </style>
+</head>
+<body ng-controller="UserController">
+    <h1>Cinemedia</h1> <!-- Added Cinemedia heading -->
+    <form ng-submit="submitForm()">
+        <input type="text" ng-model="user.name" placeholder="Name" required>
+        <input type="email" ng-model="user.email" placeholder="Email" required>
+        <input type="tel" ng-model="user.phone" placeholder="Phone" required pattern="[0-9]{10}">
+        <select ng-model="user.subscription" required>
+            <option value="">Select Subscription</option>
+            <option value="Basic">Basic</option>
+            <option value="Premium">Premium</option>
+            <option value="VIP">VIP</option>
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+    <p ng-if="message">{{ message }}</p>
+
+    <script>
+        var app = angular.module('UserApp', []);
+        app.controller('UserController', function($scope, $http, $window) {
+            $scope.user = {};
+
+            $scope.submitForm = function() {
+                $http.post("http://localhost:3000/saveUser", $scope.user)
+                    .then(function(response) {
+                        $scope.message = "User details submitted successfully!";
+                    })
+                    .catch(function(error) {
+                        console.error("Error:", error);
+                        $scope.message = "Error submitting details.";
+                    })
+                    .finally(function() {
+                        // Redirect to index.html after 2 seconds, regardless of success or failure
+                        setTimeout(() => { $window.location.href = "index.html"; }, 2000);
+                    });
+            };
+        });
+    </script>
+</body>
+</html>
